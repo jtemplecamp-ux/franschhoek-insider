@@ -8,42 +8,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;background:#faf8f4;font-family:'Jost',sans-serif;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:#faf8f4;font-family:'Jost',sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden;}
 
-/* ---- NAV ---- */
-.sticky-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(250,248,244,0.97);border-bottom:0.5px solid rgba(139,109,71,0.15);}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#3d2b14;letter-spacing:0.03em;text-transform:uppercase;}
+.sticky-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(250,248,244,0.0);transition:background 0.3s,border-color 0.3s;}
+.sticky-nav.scrolled{background:rgba(250,248,244,0.97);border-bottom:0.5px solid rgba(139,109,71,0.15);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#f5ede0;letter-spacing:0.03em;text-transform:uppercase;transition:color 0.3s;}
+.sticky-nav.scrolled .nav-logo{color:#3d2b14;}
 .nav-logo span{font-weight:300;font-style:italic;}
-.nav-home{font-size:11px;font-weight:500;color:#8b6d47;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:0.5px solid rgba(139,109,71,0.4);padding:6px 12px;border-radius:20px;background:transparent;}
+.nav-home{font-size:11px;font-weight:500;color:#f5ede0;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:0.5px solid rgba(245,237,224,0.5);padding:6px 12px;border-radius:20px;background:transparent;transition:all 0.3s;font-family:'Jost',sans-serif;}
+.sticky-nav.scrolled .nav-home{color:#8b6d47;border-color:rgba(139,109,71,0.4);}
 
-/* ---- HERO ---- */
-.hero{position:relative;height:90vw;max-height:420px;background:linear-gradient(160deg,#2c1a08 0%,#5c3a1e 50%,#8b6d47 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 32px;overflow:hidden;}
+.hero{position:relative;height:100vh;min-height:560px;background:linear-gradient(160deg,#2c1a08 0%,#5c3a1e 50%,#8b6d47 100%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}
 .hero-texture{position:absolute;inset:0;background-image:radial-gradient(ellipse at 30% 20%,rgba(139,109,71,0.3) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(44,26,8,0.5) 0%,transparent 50%);}
-.hero-img-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(212,169,106,0.3);margin:12px;border-radius:8px;}
-.hero-img-label{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,169,106,0.4);}
-.hero-img-icon{font-size:28px;opacity:0.2;}
-.hero-label{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,169,106,0.8);margin-bottom:8px;position:relative;}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:min(44px,11vw);font-weight:300;color:#f5ede0;line-height:1.05;margin-bottom:6px;position:relative;}
+.hero-img-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(212,169,106,0.25);margin:12px;border-radius:8px;}
+.hero-img-label{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,169,106,0.35);}
+.hero-content{position:relative;padding:0 24px;}
+.hero-label{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,169,106,0.8);margin-bottom:10px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:min(56px,14vw);font-weight:300;color:#f5ede0;line-height:1.0;margin-bottom:8px;}
 .hero-title em{font-style:italic;color:#d4a96a;}
-.hero-sub{font-size:12px;font-weight:300;letter-spacing:0.06em;color:rgba(245,237,224,0.6);position:relative;margin-bottom:20px;}
-.hero-cta{display:inline-flex;align-items:center;gap:8px;background:#d4a96a;color:#2c1a08;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:11px 18px;border-radius:2px;cursor:pointer;position:relative;width:fit-content;border:none;font-family:'Jost',sans-serif;}
+.hero-sub{font-size:13px;font-weight:300;letter-spacing:0.06em;color:rgba(245,237,224,0.6);}
+.hero-cta-row{position:relative;display:flex;gap:10px;padding:24px;background:linear-gradient(to top,rgba(44,26,8,0.65) 0%,transparent 100%);}
+.hero-cta{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(212,169,106,0.12);border:0.5px solid rgba(212,169,106,0.45);color:#f5ede0;font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;padding:13px 8px;border-radius:4px;cursor:pointer;font-family:'Jost',sans-serif;}
+.hero-cta.primary{background:#d4a96a;border-color:#d4a96a;color:#2c1a08;}
 
-/* ---- PARTNER STRIP ---- */
-.partner-strip{position:relative;width:100%;height:180px;overflow:hidden;}
-.partner-strip-img{position:absolute;inset:0;background:linear-gradient(160deg,#2c1a08 0%,#4a2e12 40%,#7a5535 70%,#a07848 100%);display:flex;align-items:center;justify-content:center;}
-.partner-strip-img-ph{display:flex;flex-direction:column;align-items:center;gap:5px;border:1.5px dashed rgba(255,255,255,0.15);padding:14px 24px;border-radius:6px;}
-.partner-strip-img-ph span{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.25);}
-.partner-name-bar{position:absolute;top:0;left:0;right:0;background:rgba(255,255,255,0.93);padding:9px 16px;display:flex;align-items:baseline;gap:10px;}
+.partner-section{position:relative;height:100vh;min-height:560px;background:linear-gradient(160deg,#2c1a08 0%,#4a2e12 40%,#7a5535 70%,#a07848 100%);display:flex;flex-direction:column;overflow:hidden;}
+.partner-img-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(255,255,255,0.12);margin:12px;border-radius:8px;}
+.partner-img-placeholder span{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.2);}
+.partner-name-bar{position:relative;background:rgba(255,255,255,0.93);padding:11px 16px;display:flex;align-items:baseline;gap:10px;flex-shrink:0;}
 .partner-eyebrow{font-size:9px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#8b6d47;opacity:0.8;white-space:nowrap;}
-.partner-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:#2c1a08;line-height:1;}
-.partner-book-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,0.93);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.partner-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#2c1a08;line-height:1;}
+.partner-mid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 28px;}
+.partner-tagline{font-size:13px;font-weight:300;letter-spacing:0.06em;color:rgba(245,237,224,0.6);margin-bottom:14px;}
+.partner-features{display:flex;flex-wrap:wrap;gap:6px;}
+.partner-feature{font-size:10px;font-weight:500;letter-spacing:0.06em;color:rgba(245,237,224,0.7);background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.18);padding:5px 10px;border-radius:20px;}
+.partner-book-bar{position:relative;background:rgba(255,255,255,0.93);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;}
 .partner-url{font-size:11px;color:#8b6d47;letter-spacing:0.04em;font-weight:400;opacity:0.8;}
-.partner-book-btn{background:#8b6d47;color:#faf8f4;border:none;padding:7px 14px;border-radius:4px;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap;flex-shrink:0;}
+.partner-book-btn{background:#8b6d47;color:#faf8f4;border:none;padding:8px 16px;border-radius:4px;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap;}
 
-/* ---- MAIN SECTION ---- */
-.main-section{padding:28px 20px;}
+.offers-section{padding:32px 20px 40px;background:#2c1a08;}
+.offers-section .section-label{color:#d4a96a;opacity:0.7;}
+.offers-section .section-title{color:#f5ede0;}
+.main-section{padding:32px 20px;}
 .section-label{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#8b6d47;margin-bottom:6px;}
 .section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:#2c1a08;margin-bottom:16px;line-height:1.1;}
+
 .category-list{display:flex;flex-direction:column;}
 .category-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:0.5px solid rgba(139,109,71,0.15);cursor:pointer;}
 .category-item:first-child{border-top:0.5px solid rgba(139,109,71,0.15);}
@@ -53,15 +62,10 @@ html,body{height:100%;background:#faf8f4;font-family:'Jost',sans-serif;-webkit-t
 .cat-count{font-size:11px;color:#8b6d47;margin-top:1px;font-weight:300;}
 .cat-arrow{width:20px;height:20px;border-radius:50%;border:0.5px solid rgba(139,109,71,0.3);display:flex;align-items:center;justify-content:center;color:#8b6d47;font-size:12px;flex-shrink:0;}
 
-/* ---- DIVIDER ---- */
 .divider{display:flex;align-items:center;gap:12px;margin:0 20px;opacity:0.3;}
 .divider-line{flex:1;height:0.5px;background:#8b6d47;}
 .divider-dot{width:4px;height:4px;border-radius:50%;background:#8b6d47;}
 
-/* ---- OFFERS SECTION ---- */
-.offers-section{padding:28px 20px 40px;background:#2c1a08;}
-.offers-section .section-label{color:#d4a96a;opacity:0.7;}
-.offers-section .section-title{color:#f5ede0;}
 .offer-card{background:rgba(212,169,106,0.08);border:0.5px solid rgba(212,169,106,0.2);border-radius:12px;margin-bottom:10px;overflow:hidden;}
 .offer-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 14px 8px;}
 .offer-card-left{flex:1;}
@@ -80,23 +84,18 @@ html,body{height:100%;background:#faf8f4;font-family:'Jost',sans-serif;-webkit-t
 .offer-footer{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:0.5px solid rgba(212,169,106,0.1);}
 .offer-link{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#d4a96a;cursor:pointer;background:none;border:none;font-family:'Jost',sans-serif;padding:0;}
 .offer-website a{font-size:11px;color:rgba(212,169,106,0.45);text-decoration:none;letter-spacing:0.04em;}
-
 .footer-note{padding:16px;text-align:center;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,237,224,0.25);background:#2c1a08;}
 
-/* ---- PANELS ---- */
 .venue-panel,.sub-panel{display:none;position:fixed;inset:0;z-index:300;background:#faf8f4;flex-direction:column;overflow:hidden;}
 .venue-panel.active,.sub-panel.active{display:flex;}
 .sub-panel{z-index:400;}
-
 .panel-nav,.sub-panel-nav{display:flex;align-items:center;gap:8px;padding:14px 20px;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#8b6d47;cursor:pointer;border-bottom:0.5px solid rgba(139,109,71,0.12);background:#faf8f4;flex-shrink:0;}
 .panel-scroll,.sub-panel-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .panel-scroll::-webkit-scrollbar,.sub-panel-scroll::-webkit-scrollbar{display:none;}
-
 .panel-header{padding:20px 20px 6px;}
 .panel-cat-label{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#8b6d47;margin-bottom:4px;}
 .panel-heading{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:#2c1a08;line-height:1.1;margin-bottom:16px;}
 
-/* ---- VENUE CARDS ---- */
 .venue-card{background:#fff;border:0.5px solid rgba(139,109,71,0.12);border-radius:14px;margin:0 16px 16px;overflow:hidden;}
 .venue-gallery{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:6px;padding:6px;}
 .venue-gallery::-webkit-scrollbar{display:none;}
@@ -115,7 +114,6 @@ html,body{height:100%;background:#faf8f4;font-family:'Jost',sans-serif;-webkit-t
 .venue-website{padding:0 16px 14px;border-top:0.5px solid rgba(139,109,71,0.08);margin-top:4px;padding-top:10px;}
 .venue-website a{font-size:11px;color:#8b6d47;text-decoration:none;letter-spacing:0.04em;opacity:0.7;}
 
-/* ---- SUB-PANEL CONTENT ---- */
 .offer-detail-header{padding:20px 20px 16px;border-bottom:0.5px solid rgba(139,109,71,0.1);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
 .offer-detail-header-left{flex:1;}
 .offer-detail-venue{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#8b6d47;margin-bottom:4px;}
@@ -136,324 +134,157 @@ html,body{height:100%;background:#faf8f4;font-family:'Jost',sans-serif;-webkit-t
 .menu-divider{height:0.5px;background:rgba(139,109,71,0.1);margin:8px 24px;}
 .booking-note{font-size:11px;color:#8b6d47;text-align:center;padding:16px 24px;line-height:1.5;font-weight:300;font-style:italic;}
 .ext-book-btn{margin:20px 24px 8px;background:#8b6d47;color:#faf8f4;border:none;padding:13px;border-radius:6px;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;width:calc(100% - 48px);display:block;}
+
+@media(min-width:600px){
+  body{background:#1a1008;}
+  .page-wrap{max-width:480px;margin:0 auto;background:#faf8f4;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,0.6);}
+  .sticky-nav{max-width:480px;left:50%;transform:translateX(-50%);}
+  .venue-panel,.sub-panel{max-width:480px;left:50%;transform:translateX(-50%);}
+}
 </style>
 </head>
 <body>
+<div class="page-wrap" id="pageWrap">
 
-<div id="mainScreen">
-  <div class="sticky-nav">
-    <div class="nav-logo">The Franschhoek <span>Insider</span></div>
-    <button class="nav-home" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8962; Home</button>
+<div class="sticky-nav" id="mainNav">
+  <div class="nav-logo">The Franschhoek <span>Insider</span></div>
+  <button class="nav-home" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8962; Home</button>
+</div>
+
+<!-- SECTION 1: HERO -->
+<div class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-img-placeholder">
+    <div style="font-size:30px;opacity:0.12;">&#127774;</div>
+    <div class="hero-img-label">Hero image — replace with your own photo</div>
   </div>
-
-  <div class="hero">
-    <div class="hero-texture"></div>
-    <div class="hero-img-placeholder">
-      <div class="hero-img-icon">&#127774;</div>
-      <div class="hero-img-label">Hero image — replace with your own photo</div>
-    </div>
+  <div class="hero-content">
     <div class="hero-label">Welcome to</div>
     <div class="hero-title">Fransch<br><em>hoek</em></div>
     <div class="hero-sub">The food &amp; wine capital of South Africa</div>
-    <button class="hero-cta" onclick="document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})">Events &amp; Special Offers &#8595;</button>
   </div>
-
-  <div class="partner-strip">
-    <div class="partner-strip-img">
-      <div class="partner-strip-img-ph">
-        <span>Partner hero image</span>
-        <span>Full width · replace in CMS</span>
-      </div>
-    </div>
-    <div class="partner-name-bar">
-      <span class="partner-eyebrow">In collaboration with</span>
-      <span class="partner-name">The Corner House</span>
-    </div>
-    <div class="partner-book-bar">
-      <span class="partner-url">&#127760; thecornerhouse.co.za</span>
-      <button class="partner-book-btn">Book now &#8599;</button>
-    </div>
-  </div>
-
-  <div class="main-section">
-    <div class="section-label">Discover</div>
-    <div class="section-title">What to do</div>
-    <div class="category-list">
-      <div class="category-item" onclick="openPanel('coffee')"><div class="category-left"><div class="cat-icon">&#9749;</div><div><div class="cat-name">Coffee, Breakfast &amp; Brunch</div><div class="cat-count">2 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('lunch')"><div class="category-left"><div class="cat-icon">&#127869;</div><div><div class="cat-name">Lunch &amp; Dinner</div><div class="cat-count">4 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('wine')"><div class="category-left"><div class="cat-icon">&#127863;</div><div><div class="cat-name">Wine Tasting</div><div class="cat-count">3 estates</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('experiences')"><div class="category-left"><div class="cat-icon">&#127774;</div><div><div class="cat-name">Interactive Experiences</div><div class="cat-count">2 experiences</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('art')"><div class="category-left"><div class="cat-icon">&#127912;</div><div><div class="cat-name">Art &amp; Culture</div><div class="cat-count">3 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('outdoor')"><div class="category-left"><div class="cat-icon">&#129406;</div><div><div class="cat-name">Outdoor &amp; Adventure</div><div class="cat-count">1 experience</div></div></div><div class="cat-arrow">&#8250;</div></div>
-      <div class="category-item" onclick="openPanel('spa')"><div class="category-left"><div class="cat-icon">&#128133;</div><div><div class="cat-name">Spa &amp; Wellness</div><div class="cat-count">2 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
-    </div>
-  </div>
-
-  <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
-
-  <div class="offers-section" id="offersSection">
-    <div class="section-label">Updated monthly</div>
-    <div class="section-title">Events &amp; Exclusive Offers</div>
-
-    <div class="offer-card">
-      <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Annual event</div><div class="offer-title">Bastille Festival</div><div class="offer-vname">Franschhoek village</div></div><div class="offer-date-pill"><span class="offer-date-line">11&#8211;13</span><span class="offer-date-line">July 2026</span></div></div>
-      <div class="offer-gallery"><div class="offer-gimg">&#127881;</div><div class="offer-gimg g2">&#127863;</div><div class="offer-gimg g3">&#127869;</div></div>
-      <div class="offer-body"><div class="offer-desc">Three days of food, wine, music and markets along Huguenot Street. The valley's biggest event of the year.</div>
-      <div class="offer-footer"><button class="offer-link" onclick="openOffer('Bastille Festival','Franschhoek')">Explore &#8250;</button><div class="offer-website"><a href="https://franschhoek.org.za" target="_blank">&#127760; franschhoek.org.za</a></div></div></div>
-    </div>
-
-    <div class="offer-card">
-      <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Winter special</div><div class="offer-title">Fireside Tasting Menu</div><div class="offer-vname">Reuben's Restaurant</div></div><div class="offer-date-pill"><span class="offer-date-line">1 Jun &#8211;</span><span class="offer-date-line">21 Aug 2026</span></div></div>
-      <div class="offer-gallery"><div class="offer-gimg">&#127869;</div><div class="offer-gimg g2">&#127863;</div><div class="offer-gimg g3">&#127807;</div></div>
-      <div class="offer-body"><div class="offer-desc">Three-course dinner paired with selected valley wines. Complimentary digestif for guests arriving via this guide.</div>
-      <div class="offer-footer"><button class="offer-link" onclick="openOffer('Fireside Tasting Menu','Reuben\'s Restaurant')">Explore &#8250;</button><div class="offer-website"><a href="https://reubens.co.za" target="_blank">&#127760; reubens.co.za</a></div></div></div>
-    </div>
-
-    <div class="offer-card">
-      <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">June &amp; July only</div><div class="offer-title">Cellar Door Experience</div><div class="offer-vname">La Motte Wine Estate</div></div><div class="offer-date-pill"><span class="offer-date-line">1 Jun &#8211;</span><span class="offer-date-line">31 Jul 2026</span></div></div>
-      <div class="offer-gallery"><div class="offer-gimg">&#127863;</div><div class="offer-gimg g2">&#127807;</div><div class="offer-gimg g3">&#127968;</div></div>
-      <div class="offer-body"><div class="offer-desc">Private guided tasting of library vintages. 15% off when you book directly via this link.</div>
-      <div class="offer-footer"><button class="offer-link" onclick="openOffer('Cellar Door Experience','La Motte Wine Estate')">Explore &#8250;</button><div class="offer-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div></div></div>
-    </div>
-
-    <div class="offer-card">
-      <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Members only</div><div class="offer-title">Chef's Table Breakfast</div><div class="offer-vname">The Corner House</div></div><div class="offer-date-pill"><span class="offer-date-line">Ongoing</span><span class="offer-date-line">2026</span></div></div>
-      <div class="offer-gallery"><div class="offer-gimg">&#127859;</div><div class="offer-gimg g2">&#9749;</div><div class="offer-gimg g3">&#127807;</div></div>
-      <div class="offer-body"><div class="offer-desc">Intimate six-seat breakfast with the kitchen team. Limited to four sittings per week.</div>
-      <div class="offer-footer"><button class="offer-link" onclick="openOffer('Chef\'s Table Breakfast','The Corner House')">Explore &#8250;</button><div class="offer-website"><a href="https://thecornerhouse.co.za" target="_blank">&#127760; thecornerhouse.co.za</a></div></div></div>
-    </div>
-  </div>
-
-  <div class="footer-note">The Franschhoek Insider &mdash; Updated June 2025</div>
-</div>
-
-<!-- CATEGORY PANELS -->
-<div class="venue-panel" id="panel-coffee">
-  <div class="panel-nav" onclick="closePanel('coffee')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Coffee, Breakfast &amp; Brunch</div><div class="panel-heading">Morning favourites</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127822;</div><div class="gallery-img g2">&#127859;</div><div class="gallery-img g3">&#9749;</div></div>
-      <div class="venue-info"><div class="venue-name">The Artisanal Bakery</div><div class="venue-tagline">La Motte Wine Estate</div><div class="venue-desc">Handcrafted breads, pastries and preserves from scratch daily in a garden setting fringed by oaks and mountains. Known for sourdough, homemade jams and farm-fresh eggs.</div><div class="venue-highlights"><span class="highlight-tag">Garden seating</span><span class="highlight-tag">Artisan breads</span><span class="highlight-tag">Farm-to-table</span><span class="highlight-tag">Estate setting</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Artisanal Bakery')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Artisanal Bakery')">Book a table</button></div>
-      <div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127807;</div><div class="gallery-img g2">&#9749;</div><div class="gallery-img g3">&#127859;</div></div>
-      <div class="venue-info"><div class="venue-name">The Millhouse Kitchen</div><div class="venue-tagline">La Cotte Farm</div><div class="venue-desc">Farm breakfasts in a restored historic millhouse with a tranquil riverside terrace. Seasonal, farm-garden driven — Franschhoek at its most unhurried.</div><div class="venue-highlights"><span class="highlight-tag">Historic millhouse</span><span class="highlight-tag">Riverside terrace</span><span class="highlight-tag">Seasonal menu</span><span class="highlight-tag">Farm garden</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Millhouse Kitchen')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Millhouse Kitchen')">Book a table</button></div>
-      <div class="venue-website"><a href="https://lacottefarm.co.za" target="_blank">&#127760; lacottefarm.co.za</a></div>
-    </div>
-    <div style="height:24px;"></div>
+  <div class="hero-cta-row">
+    <button class="hero-cta" onclick="document.getElementById('discoverSection').scrollIntoView({behavior:'smooth'})">What to do &#8595;</button>
+    <button class="hero-cta primary" onclick="document.getElementById('offersSection').scrollIntoView({behavior:'smooth'})">Events &amp; Special Offers &#8595;</button>
   </div>
 </div>
 
-<div class="venue-panel" id="panel-lunch">
-  <div class="panel-nav" onclick="closePanel('lunch')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Lunch &amp; Dinner</div><div class="panel-heading">The best tables in the valley</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127869;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127807;</div></div>
-      <div class="venue-info"><div class="venue-name">Reuben's Restaurant</div><div class="venue-tagline">Huguenot Road, Franschhoek</div><div class="venue-desc">Reuben Riffel's flagship — bold, inventive cuisine where French technique meets South African soul. Exceptional wine list and unmissable fireside dining in winter.</div><div class="venue-highlights"><span class="highlight-tag">Fine dining</span><span class="highlight-tag">Reuben Riffel</span><span class="highlight-tag">Fireside winter dining</span><span class="highlight-tag">Award-winning wine list</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','Reuben\'s Restaurant')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','Reuben\'s Restaurant')">Book a table</button></div>
-      <div class="venue-website"><a href="https://reubens.co.za" target="_blank">&#127760; reubens.co.za</a></div>
+<!-- SECTION 2: PARTNER -->
+<div class="partner-section">
+  <div class="partner-img-placeholder">
+    <span>Partner hero image — full screen</span>
+    <span>Replace in Webflow CMS</span>
+  </div>
+  <div class="partner-name-bar">
+    <span class="partner-eyebrow">In collaboration with</span>
+    <span class="partner-name">The Corner House</span>
+  </div>
+  <div class="partner-mid">
+    <div class="partner-tagline">Boutique guesthouse &amp; Hospitality Academy, Franschhoek</div>
+    <div class="partner-features">
+      <span class="partner-feature">Boutique guesthouse</span>
+      <span class="partner-feature">Breakfast included</span>
+      <span class="partner-feature">Central village location</span>
+      <span class="partner-feature">Personalised service</span>
+      <span class="partner-feature">Hospitality Academy</span>
     </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127981;</div><div class="gallery-img g2">&#127869;</div><div class="gallery-img g3">&#127863;</div></div>
-      <div class="venue-info"><div class="venue-name">French Connection</div><div class="venue-tagline">Huguenot Street</div><div class="venue-desc">A Franschhoek institution for over two decades. Classic Provençal bistro food — generous, reliable, convivial. The kind of place locals bring their out-of-town guests.</div><div class="venue-highlights"><span class="highlight-tag">Bistro classic</span><span class="highlight-tag">Provençal influence</span><span class="highlight-tag">Local institution</span><span class="highlight-tag">Outdoor terrace</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','French Connection')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','French Connection')">Book a table</button></div>
-      <div class="venue-website"><a href="https://frenchconnection.co.za" target="_blank">&#127760; frenchconnection.co.za</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127968;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127869;</div></div>
-      <div class="venue-info"><div class="venue-name">The Manor House</div><div class="venue-tagline">La Cotte Farm</div><div class="venue-desc">Elegant farmhouse cooking in a beautifully restored Cape Dutch setting. Seasonal, estate-garden-driven menu at a slower, more considered pace.</div><div class="venue-highlights"><span class="highlight-tag">Cape Dutch manor</span><span class="highlight-tag">Estate garden produce</span><span class="highlight-tag">Seasonal menu</span><span class="highlight-tag">Private venue available</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Manor House')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Manor House')">Book a table</button></div>
-      <div class="venue-website"><a href="https://lacottefarm.co.za" target="_blank">&#127760; lacottefarm.co.za</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127973;</div><div class="gallery-img g2">&#127869;</div><div class="gallery-img g3">&#127807;</div></div>
-      <div class="venue-info"><div class="venue-name">Yama Eatery</div><div class="venue-tagline">Japanese-inspired, Franschhoek</div><div class="venue-desc">Refined Japanese sensibility in the valley. Clean, precise flavours and an inventive sake and local wine pairing list. Book ahead.</div><div class="venue-highlights"><span class="highlight-tag">Japanese-inspired</span><span class="highlight-tag">Sake &amp; wine pairings</span><span class="highlight-tag">Intimate setting</span><span class="highlight-tag">Book ahead</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','Yama Eatery')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','Yama Eatery')">Book a table</button></div>
-      <div class="venue-website"><a href="https://yamaeatery.co.za" target="_blank">&#127760; yamaeatery.co.za</a></div>
-    </div>
-    <div style="height:24px;"></div>
+  </div>
+  <div class="partner-book-bar">
+    <span class="partner-url">&#127760; thecornerhouse.co.za</span>
+    <button class="partner-book-btn">Book now &#8599;</button>
   </div>
 </div>
 
-<div class="venue-panel" id="panel-wine">
-  <div class="panel-nav" onclick="closePanel('wine')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Wine Tasting</div><div class="panel-heading">Valley estates worth visiting</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127863;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div>
-      <div class="venue-info"><div class="venue-name">La Motte Wine Estate</div><div class="venue-tagline">Franschhoek Valley</div><div class="venue-desc">World-class Shiraz and Cabernet alongside a celebrated art collection, museum, bakery and restaurant beneath the dramatic Franschhoek mountains. Allow a half-day.</div><div class="venue-highlights"><span class="highlight-tag">Shiraz specialists</span><span class="highlight-tag">Art collection</span><span class="highlight-tag">Estate museum</span><span class="highlight-tag">Half-day destination</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','La Motte Wine Estate')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','La Motte Wine Estate')">View wines</button></div>
-      <div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127978;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127956;</div></div>
-      <div class="venue-info"><div class="venue-name">Haute Cabrière</div><div class="venue-tagline">Franschhoek Pass</div><div class="venue-desc">Pierre Jourdan MCC in a dramatic mountain cellar carved into the pass. Breathtaking views and a signature sabre-the-bottle ceremony.</div><div class="venue-highlights"><span class="highlight-tag">Pierre Jourdan MCC</span><span class="highlight-tag">Mountain cellar</span><span class="highlight-tag">Sabre ceremony</span><span class="highlight-tag">Pass views</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','Haute Cabrière')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','Haute Cabrière')">View wines</button></div>
-      <div class="venue-website"><a href="https://hautecabriere.com" target="_blank">&#127760; hautecabriere.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127968;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127807;</div></div>
-      <div class="venue-info"><div class="venue-name">Boschendal</div><div class="venue-tagline">Groot Drakenstein</div><div class="venue-desc">Over 300 years of winemaking history. Iconic Cape Dutch manor, extensive deli, farm walks and multiple tasting venues — a destination in its own right.</div><div class="venue-highlights"><span class="highlight-tag">300-year history</span><span class="highlight-tag">Cape Dutch manor</span><span class="highlight-tag">Estate deli</span><span class="highlight-tag">Farm walks</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','Boschendal')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','Boschendal')">View wines</button></div>
-      <div class="venue-website"><a href="https://boschendal.com" target="_blank">&#127760; boschendal.com</a></div>
-    </div>
-    <div style="height:24px;"></div>
+<!-- SECTION 3: EVENTS & OFFERS -->
+<div class="offers-section" id="offersSection">
+  <div class="section-label">Updated monthly</div>
+  <div class="section-title">Events &amp; Exclusive Offers</div>
+  <div class="offer-card">
+    <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Annual event</div><div class="offer-title">Bastille Festival</div><div class="offer-vname">Franschhoek village</div></div><div class="offer-date-pill"><span class="offer-date-line">11&#8211;13</span><span class="offer-date-line">July 2026</span></div></div>
+    <div class="offer-gallery"><div class="offer-gimg">&#127881;</div><div class="offer-gimg g2">&#127863;</div><div class="offer-gimg g3">&#127869;</div></div>
+    <div class="offer-body"><div class="offer-desc">Three days of food, wine, music and markets along Huguenot Street. The valley's biggest event of the year.</div>
+    <div class="offer-footer"><button class="offer-link" onclick="openOffer('Bastille Festival','Franschhoek')">Explore &#8250;</button><div class="offer-website"><a href="https://franschhoek.org.za" target="_blank">&#127760; franschhoek.org.za</a></div></div></div>
+  </div>
+  <div class="offer-card">
+    <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Winter special</div><div class="offer-title">Fireside Tasting Menu</div><div class="offer-vname">Reuben's Restaurant</div></div><div class="offer-date-pill"><span class="offer-date-line">1 Jun &#8211;</span><span class="offer-date-line">21 Aug 2026</span></div></div>
+    <div class="offer-gallery"><div class="offer-gimg">&#127869;</div><div class="offer-gimg g2">&#127863;</div><div class="offer-gimg g3">&#127807;</div></div>
+    <div class="offer-body"><div class="offer-desc">Three-course dinner paired with selected valley wines. Complimentary digestif for guests arriving via this guide.</div>
+    <div class="offer-footer"><button class="offer-link" onclick="openOffer('Fireside Tasting Menu','Reuben\'s Restaurant')">Explore &#8250;</button><div class="offer-website"><a href="https://reubens.co.za" target="_blank">&#127760; reubens.co.za</a></div></div></div>
+  </div>
+  <div class="offer-card">
+    <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">June &amp; July only</div><div class="offer-title">Cellar Door Experience</div><div class="offer-vname">La Motte Wine Estate</div></div><div class="offer-date-pill"><span class="offer-date-line">1 Jun &#8211;</span><span class="offer-date-line">31 Jul 2026</span></div></div>
+    <div class="offer-gallery"><div class="offer-gimg">&#127863;</div><div class="offer-gimg g2">&#127807;</div><div class="offer-gimg g3">&#127968;</div></div>
+    <div class="offer-body"><div class="offer-desc">Private guided tasting of library vintages. 15% off when you book directly via this link.</div>
+    <div class="offer-footer"><button class="offer-link" onclick="openOffer('Cellar Door Experience','La Motte Wine Estate')">Explore &#8250;</button><div class="offer-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div></div></div>
+  </div>
+  <div class="offer-card">
+    <div class="offer-card-top"><div class="offer-card-left"><div class="offer-badge">Members only</div><div class="offer-title">Chef's Table Breakfast</div><div class="offer-vname">The Corner House</div></div><div class="offer-date-pill"><span class="offer-date-line">Ongoing</span><span class="offer-date-line">2026</span></div></div>
+    <div class="offer-gallery"><div class="offer-gimg">&#127859;</div><div class="offer-gimg g2">&#9749;</div><div class="offer-gimg g3">&#127807;</div></div>
+    <div class="offer-body"><div class="offer-desc">Intimate six-seat breakfast with the kitchen team. Limited to four sittings per week.</div>
+    <div class="offer-footer"><button class="offer-link" onclick="openOffer('Chef\'s Table Breakfast','The Corner House')">Explore &#8250;</button><div class="offer-website"><a href="https://thecornerhouse.co.za" target="_blank">&#127760; thecornerhouse.co.za</a></div></div></div>
   </div>
 </div>
 
-<div class="venue-panel" id="panel-experiences">
-  <div class="panel-nav" onclick="closePanel('experiences')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Interactive Experiences</div><div class="panel-heading">Get hands-on</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127851;</div><div class="gallery-img g2">&#127852;</div><div class="gallery-img g3">&#127859;</div></div>
-      <div class="venue-info"><div class="venue-name">Chocolate Workshop</div><div class="venue-tagline">Huguenot Chocolates</div><div class="venue-desc">Temper chocolate, create truffles and hand-paint bonbons to take home. Perfect for couples or small groups. Book ahead.</div><div class="venue-highlights"><span class="highlight-tag">Hands-on workshop</span><span class="highlight-tag">Take home creations</span><span class="highlight-tag">Great for couples</span><span class="highlight-tag">Book ahead</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book workshop','Huguenot Chocolates')">Book workshop</button><button class="btn-secondary" onclick="openSub('info','About','Huguenot Chocolates')">Learn more</button></div>
-      <div class="venue-website"><a href="https://huguenotchocolates.com" target="_blank">&#127760; huguenotchocolates.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127863;</div><div class="gallery-img g2">&#129338;</div><div class="gallery-img g3">&#127807;</div></div>
-      <div class="venue-info"><div class="venue-name">Winemaker for a Day</div><div class="venue-tagline">Café du Vin</div><div class="venue-desc">Blend, taste and learn alongside a working winemaker. Leave with your own custom-labelled bottle — one of the valley's most memorable experiences.</div><div class="venue-highlights"><span class="highlight-tag">Blending experience</span><span class="highlight-tag">Custom labelled bottle</span><span class="highlight-tag">Working cellar</span><span class="highlight-tag">Memorable gift</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book experience','Café du Vin')">Book experience</button><button class="btn-secondary" onclick="openSub('info','About','Café du Vin')">Learn more</button></div>
-      <div class="venue-website"><a href="https://cafeduvin.co.za" target="_blank">&#127760; cafeduvin.co.za</a></div>
-    </div>
-    <div style="height:24px;"></div>
+<!-- SECTION 4: DISCOVER -->
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+<div class="main-section" id="discoverSection">
+  <div class="section-label">Discover</div>
+  <div class="section-title">What to do</div>
+  <div class="category-list">
+    <div class="category-item" onclick="openPanel('coffee')"><div class="category-left"><div class="cat-icon">&#9749;</div><div><div class="cat-name">Coffee, Breakfast &amp; Brunch</div><div class="cat-count">2 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('lunch')"><div class="category-left"><div class="cat-icon">&#127869;</div><div><div class="cat-name">Lunch &amp; Dinner</div><div class="cat-count">4 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('wine')"><div class="category-left"><div class="cat-icon">&#127863;</div><div><div class="cat-name">Wine Tasting</div><div class="cat-count">3 estates</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('experiences')"><div class="category-left"><div class="cat-icon">&#127774;</div><div><div class="cat-name">Interactive Experiences</div><div class="cat-count">2 experiences</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('art')"><div class="category-left"><div class="cat-icon">&#127912;</div><div><div class="cat-name">Art &amp; Culture</div><div class="cat-count">3 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('outdoor')"><div class="category-left"><div class="cat-icon">&#129406;</div><div><div class="cat-name">Outdoor &amp; Adventure</div><div class="cat-count">1 experience</div></div></div><div class="cat-arrow">&#8250;</div></div>
+    <div class="category-item" onclick="openPanel('spa')"><div class="category-left"><div class="cat-icon">&#128133;</div><div><div class="cat-name">Spa &amp; Wellness</div><div class="cat-count">2 venues</div></div></div><div class="cat-arrow">&#8250;</div></div>
   </div>
 </div>
-
-<div class="venue-panel" id="panel-art">
-  <div class="panel-nav" onclick="closePanel('art')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Art &amp; Culture</div><div class="panel-heading">Creative Franschhoek</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#129691;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div>
-      <div class="venue-info"><div class="venue-name">Sculpture Garden</div><div class="venue-tagline">Leeu Estates</div><div class="venue-desc">Rotating SA and international contemporary sculpture in the grounds of Leeu Estates. Self-guided, free entry — one of the valley's hidden cultural gems.</div><div class="venue-highlights"><span class="highlight-tag">Open-air sculpture</span><span class="highlight-tag">SA contemporary art</span><span class="highlight-tag">Self-guided</span><span class="highlight-tag">Complimentary entry</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Plan your visit','Leeu Estates Sculpture Garden')">Plan your visit</button><button class="btn-secondary" onclick="openSub('info','About','Leeu Estates')">Learn more</button></div>
-      <div class="venue-website"><a href="https://leeucollection.com" target="_blank">&#127760; leeucollection.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127912;</div><div class="gallery-img g2">&#129691;</div><div class="gallery-img g3">&#127981;</div></div>
-      <div class="venue-info"><div class="venue-name">Muse Gallery</div><div class="venue-tagline">Franschhoek village</div><div class="venue-desc">One of the Winelands' most respected galleries — established and emerging SA painters and sculptors. Always worth a visit.</div><div class="venue-highlights"><span class="highlight-tag">Commercial gallery</span><span class="highlight-tag">SA painters &amp; sculptors</span><span class="highlight-tag">Established &amp; emerging</span><span class="highlight-tag">Free entry</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Current exhibition','Muse Gallery')">Current exhibition</button><button class="btn-secondary" onclick="openSub('info','About','Muse Gallery')">Learn more</button></div>
-      <div class="venue-website"><a href="https://musegallery.co.za" target="_blank">&#127760; musegallery.co.za</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127981;</div><div class="gallery-img g2">&#127912;</div><div class="gallery-img g3">&#129691;</div></div>
-      <div class="venue-info"><div class="venue-name">Ebony / Curated</div><div class="venue-tagline">Design &amp; lifestyle, Franschhoek</div><div class="venue-desc">Part gallery, part concept store — art, ceramics, textiles and objects by SA's most compelling makers. The best place to find something beautiful to take home.</div><div class="venue-highlights"><span class="highlight-tag">Concept store</span><span class="highlight-tag">SA makers &amp; designers</span><span class="highlight-tag">Ceramics &amp; textiles</span><span class="highlight-tag">Curated gifts</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Visit us','Ebony / Curated')">Visit us</button><button class="btn-secondary" onclick="openSub('info','About','Ebony / Curated')">Learn more</button></div>
-      <div class="venue-website"><a href="https://ebonycurated.co.za" target="_blank">&#127760; ebonycurated.co.za</a></div>
-    </div>
-    <div style="height:24px;"></div>
-  </div>
+<div class="footer-note">The Franschhoek Insider &mdash; Updated June 2025</div>
 </div>
 
-<div class="venue-panel" id="panel-outdoor">
-  <div class="panel-nav" onclick="closePanel('outdoor')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Outdoor &amp; Adventure</div><div class="panel-heading">Into the mountains</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127956;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div>
-      <div class="venue-info"><div class="venue-name">The Sustainable Hike</div><div class="venue-tagline">La Motte Estate</div><div class="venue-desc">Guided through fynbos, vineyards and riparian corridors with an expert naturalist. Focused on conservation. Ends with a tasting. Numbers strictly limited.</div><div class="venue-highlights"><span class="highlight-tag">Expert naturalist guide</span><span class="highlight-tag">Fynbos &amp; vineyards</span><span class="highlight-tag">Conservation focus</span><span class="highlight-tag">Ends with tasting</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book the hike','La Motte Sustainable Hike')">Book the hike</button><button class="btn-secondary" onclick="openSub('info','About the hike','La Motte Estate')">Learn more</button></div>
-      <div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div>
-    </div>
-    <div style="height:24px;"></div>
-  </div>
-</div>
+<!-- PANELS -->
+<div class="venue-panel" id="panel-coffee"><div class="panel-nav" onclick="closePanel('coffee')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Coffee, Breakfast &amp; Brunch</div><div class="panel-heading">Morning favourites</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127822;</div><div class="gallery-img g2">&#127859;</div><div class="gallery-img g3">&#9749;</div></div><div class="venue-info"><div class="venue-name">The Artisanal Bakery</div><div class="venue-tagline">La Motte Wine Estate</div><div class="venue-desc">Handcrafted breads, pastries and preserves from scratch daily in a garden setting fringed by oaks and mountains. Known for sourdough, homemade jams and farm-fresh eggs.</div><div class="venue-highlights"><span class="highlight-tag">Garden seating</span><span class="highlight-tag">Artisan breads</span><span class="highlight-tag">Farm-to-table</span><span class="highlight-tag">Estate setting</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Artisanal Bakery')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Artisanal Bakery')">Book a table</button></div><div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127807;</div><div class="gallery-img g2">&#9749;</div><div class="gallery-img g3">&#127859;</div></div><div class="venue-info"><div class="venue-name">The Millhouse Kitchen</div><div class="venue-tagline">La Cotte Farm</div><div class="venue-desc">Farm breakfasts in a restored historic millhouse with a tranquil riverside terrace. Seasonal, farm-garden driven.</div><div class="venue-highlights"><span class="highlight-tag">Historic millhouse</span><span class="highlight-tag">Riverside terrace</span><span class="highlight-tag">Seasonal menu</span><span class="highlight-tag">Farm garden</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Millhouse Kitchen')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Millhouse Kitchen')">Book a table</button></div><div class="venue-website"><a href="https://lacottefarm.co.za" target="_blank">&#127760; lacottefarm.co.za</a></div></div><div style="height:24px;"></div></div></div>
 
-<div class="venue-panel" id="panel-spa">
-  <div class="panel-nav" onclick="closePanel('spa')">&#8592; Home</div>
-  <div class="panel-scroll">
-    <div class="panel-header"><div class="panel-cat-label">Spa &amp; Wellness</div><div class="panel-heading">Restore and unwind</div></div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#127807;</div><div class="gallery-img g2">&#128133;</div><div class="gallery-img g3">&#127968;</div></div>
-      <div class="venue-info"><div class="venue-name">Babylonstoren Spa</div><div class="venue-tagline">Babylonstoren Farm, Simondium</div><div class="venue-desc">Botanical treatments inspired by the famous garden — indigenous plant extracts, farm pool and bathhouse. A property that feels entirely removed from the world.</div><div class="venue-highlights"><span class="highlight-tag">Botanical treatments</span><span class="highlight-tag">Farm estate setting</span><span class="highlight-tag">Farm pool access</span><span class="highlight-tag">Full day available</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a treatment','Babylonstoren Spa')">Book treatment</button><button class="btn-secondary" onclick="openSub('menu','Spa menu','Babylonstoren Spa')">Spa menu</button></div>
-      <div class="venue-website"><a href="https://babylonstoren.com" target="_blank">&#127760; babylonstoren.com</a></div>
-    </div>
-    <div class="venue-card">
-      <div class="venue-gallery"><div class="gallery-img">&#128133;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div>
-      <div class="venue-info"><div class="venue-name">Leeu Spa</div><div class="venue-tagline">Leeu Estates, Franschhoek</div><div class="venue-desc">Serene five-star retreat — body and facial treatments, hydrotherapy and a heated pool among ancient oaks and sculpture-dotted gardens.</div><div class="venue-highlights"><span class="highlight-tag">Five-star estate</span><span class="highlight-tag">Hydrotherapy</span><span class="highlight-tag">Heated pool</span><span class="highlight-tag">Full treatment menu</span></div></div>
-      <div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a treatment','Leeu Spa')">Book treatment</button><button class="btn-secondary" onclick="openSub('menu','Spa menu','Leeu Spa')">Spa menu</button></div>
-      <div class="venue-website"><a href="https://leeucollection.com" target="_blank">&#127760; leeucollection.com</a></div>
-    </div>
-    <div style="height:24px;"></div>
-  </div>
-</div>
+<div class="venue-panel" id="panel-lunch"><div class="panel-nav" onclick="closePanel('lunch')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Lunch &amp; Dinner</div><div class="panel-heading">The best tables in the valley</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127869;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127807;</div></div><div class="venue-info"><div class="venue-name">Reuben's Restaurant</div><div class="venue-tagline">Huguenot Road</div><div class="venue-desc">Reuben Riffel's flagship — bold, inventive cuisine where French technique meets South African soul. Exceptional wine list and unmissable fireside dining in winter.</div><div class="venue-highlights"><span class="highlight-tag">Fine dining</span><span class="highlight-tag">Reuben Riffel</span><span class="highlight-tag">Fireside winter dining</span><span class="highlight-tag">Award-winning wine list</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','Reuben\'s Restaurant')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','Reuben\'s Restaurant')">Book a table</button></div><div class="venue-website"><a href="https://reubens.co.za" target="_blank">&#127760; reubens.co.za</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127981;</div><div class="gallery-img g2">&#127869;</div><div class="gallery-img g3">&#127863;</div></div><div class="venue-info"><div class="venue-name">French Connection</div><div class="venue-tagline">Huguenot Street</div><div class="venue-desc">A Franschhoek institution for over two decades. Classic Provençal bistro food — generous, reliable, convivial.</div><div class="venue-highlights"><span class="highlight-tag">Bistro classic</span><span class="highlight-tag">Provençal influence</span><span class="highlight-tag">Local institution</span><span class="highlight-tag">Outdoor terrace</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','French Connection')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','French Connection')">Book a table</button></div><div class="venue-website"><a href="https://frenchconnection.co.za" target="_blank">&#127760; frenchconnection.co.za</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127968;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127869;</div></div><div class="venue-info"><div class="venue-name">The Manor House</div><div class="venue-tagline">La Cotte Farm</div><div class="venue-desc">Elegant farmhouse cooking in a beautifully restored Cape Dutch setting. Seasonal, estate-garden-driven menu.</div><div class="venue-highlights"><span class="highlight-tag">Cape Dutch manor</span><span class="highlight-tag">Estate garden produce</span><span class="highlight-tag">Seasonal menu</span><span class="highlight-tag">Private venue available</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','The Manor House')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','The Manor House')">Book a table</button></div><div class="venue-website"><a href="https://lacottefarm.co.za" target="_blank">&#127760; lacottefarm.co.za</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127973;</div><div class="gallery-img g2">&#127869;</div><div class="gallery-img g3">&#127807;</div></div><div class="venue-info"><div class="venue-name">Yama Eatery</div><div class="venue-tagline">Japanese-inspired, Franschhoek</div><div class="venue-desc">Refined Japanese sensibility in the valley. Clean, precise flavours and an inventive sake and local wine pairing list.</div><div class="venue-highlights"><span class="highlight-tag">Japanese-inspired</span><span class="highlight-tag">Sake &amp; wine pairings</span><span class="highlight-tag">Intimate setting</span><span class="highlight-tag">Book ahead</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('menu','Menu','Yama Eatery')">View menu</button><button class="btn-secondary" onclick="openSub('book','Book a table','Yama Eatery')">Book a table</button></div><div class="venue-website"><a href="https://yamaeatery.co.za" target="_blank">&#127760; yamaeatery.co.za</a></div></div><div style="height:24px;"></div></div></div>
 
-<!-- SUB-PANEL -->
+<div class="venue-panel" id="panel-wine"><div class="panel-nav" onclick="closePanel('wine')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Wine Tasting</div><div class="panel-heading">Valley estates worth visiting</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127863;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div><div class="venue-info"><div class="venue-name">La Motte Wine Estate</div><div class="venue-tagline">Franschhoek Valley</div><div class="venue-desc">World-class Shiraz and Cabernet alongside a celebrated art collection, museum, bakery and restaurant. Allow a half-day.</div><div class="venue-highlights"><span class="highlight-tag">Shiraz specialists</span><span class="highlight-tag">Art collection</span><span class="highlight-tag">Estate museum</span><span class="highlight-tag">Half-day destination</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','La Motte Wine Estate')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','La Motte Wine Estate')">View wines</button></div><div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127978;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127956;</div></div><div class="venue-info"><div class="venue-name">Haute Cabrière</div><div class="venue-tagline">Franschhoek Pass</div><div class="venue-desc">Pierre Jourdan MCC in a dramatic mountain cellar. Breathtaking pass views and a signature sabre-the-bottle ceremony.</div><div class="venue-highlights"><span class="highlight-tag">Pierre Jourdan MCC</span><span class="highlight-tag">Mountain cellar</span><span class="highlight-tag">Sabre ceremony</span><span class="highlight-tag">Pass views</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','Haute Cabrière')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','Haute Cabrière')">View wines</button></div><div class="venue-website"><a href="https://hautecabriere.com" target="_blank">&#127760; hautecabriere.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127968;</div><div class="gallery-img g2">&#127863;</div><div class="gallery-img g3">&#127807;</div></div><div class="venue-info"><div class="venue-name">Boschendal</div><div class="venue-tagline">Groot Drakenstein</div><div class="venue-desc">Over 300 years of winemaking history. Iconic Cape Dutch manor, deli, farm walks and multiple tasting venues.</div><div class="venue-highlights"><span class="highlight-tag">300-year history</span><span class="highlight-tag">Cape Dutch manor</span><span class="highlight-tag">Estate deli</span><span class="highlight-tag">Farm walks</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a tasting','Boschendal')">Book tasting</button><button class="btn-secondary" onclick="openSub('info','Our wines','Boschendal')">View wines</button></div><div class="venue-website"><a href="https://boschendal.com" target="_blank">&#127760; boschendal.com</a></div></div><div style="height:24px;"></div></div></div>
+
+<div class="venue-panel" id="panel-experiences"><div class="panel-nav" onclick="closePanel('experiences')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Interactive Experiences</div><div class="panel-heading">Get hands-on</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127851;</div><div class="gallery-img g2">&#127852;</div><div class="gallery-img g3">&#127859;</div></div><div class="venue-info"><div class="venue-name">Chocolate Workshop</div><div class="venue-tagline">Huguenot Chocolates</div><div class="venue-desc">Temper chocolate, create truffles and hand-paint bonbons to take home. Perfect for couples or small groups.</div><div class="venue-highlights"><span class="highlight-tag">Hands-on workshop</span><span class="highlight-tag">Take home creations</span><span class="highlight-tag">Great for couples</span><span class="highlight-tag">Book ahead</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book workshop','Huguenot Chocolates')">Book workshop</button><button class="btn-secondary" onclick="openSub('info','About','Huguenot Chocolates')">Learn more</button></div><div class="venue-website"><a href="https://huguenotchocolates.com" target="_blank">&#127760; huguenotchocolates.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127863;</div><div class="gallery-img g2">&#129338;</div><div class="gallery-img g3">&#127807;</div></div><div class="venue-info"><div class="venue-name">Winemaker for a Day</div><div class="venue-tagline">Café du Vin</div><div class="venue-desc">Blend, taste and learn alongside a working winemaker. Leave with your own custom-labelled bottle.</div><div class="venue-highlights"><span class="highlight-tag">Blending experience</span><span class="highlight-tag">Custom labelled bottle</span><span class="highlight-tag">Working cellar</span><span class="highlight-tag">Memorable gift</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book experience','Café du Vin')">Book experience</button><button class="btn-secondary" onclick="openSub('info','About','Café du Vin')">Learn more</button></div><div class="venue-website"><a href="https://cafeduvin.co.za" target="_blank">&#127760; cafeduvin.co.za</a></div></div><div style="height:24px;"></div></div></div>
+
+<div class="venue-panel" id="panel-art"><div class="panel-nav" onclick="closePanel('art')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Art &amp; Culture</div><div class="panel-heading">Creative Franschhoek</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#129691;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div><div class="venue-info"><div class="venue-name">Sculpture Garden</div><div class="venue-tagline">Leeu Estates</div><div class="venue-desc">Rotating SA and international contemporary sculpture. Self-guided, free entry.</div><div class="venue-highlights"><span class="highlight-tag">Open-air sculpture</span><span class="highlight-tag">SA contemporary art</span><span class="highlight-tag">Self-guided</span><span class="highlight-tag">Complimentary entry</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Plan your visit','Leeu Estates Sculpture Garden')">Plan your visit</button><button class="btn-secondary" onclick="openSub('info','About','Leeu Estates')">Learn more</button></div><div class="venue-website"><a href="https://leeucollection.com" target="_blank">&#127760; leeucollection.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127912;</div><div class="gallery-img g2">&#129691;</div><div class="gallery-img g3">&#127981;</div></div><div class="venue-info"><div class="venue-name">Muse Gallery</div><div class="venue-tagline">Franschhoek village</div><div class="venue-desc">One of the Winelands' most respected galleries — established and emerging SA painters and sculptors.</div><div class="venue-highlights"><span class="highlight-tag">Commercial gallery</span><span class="highlight-tag">SA painters &amp; sculptors</span><span class="highlight-tag">Established &amp; emerging</span><span class="highlight-tag">Free entry</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Current exhibition','Muse Gallery')">Current exhibition</button><button class="btn-secondary" onclick="openSub('info','About','Muse Gallery')">Learn more</button></div><div class="venue-website"><a href="https://musegallery.co.za" target="_blank">&#127760; musegallery.co.za</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127981;</div><div class="gallery-img g2">&#127912;</div><div class="gallery-img g3">&#129691;</div></div><div class="venue-info"><div class="venue-name">Ebony / Curated</div><div class="venue-tagline">Design &amp; lifestyle</div><div class="venue-desc">Part gallery, part concept store — art, ceramics, textiles and objects by SA's most compelling makers.</div><div class="venue-highlights"><span class="highlight-tag">Concept store</span><span class="highlight-tag">SA makers &amp; designers</span><span class="highlight-tag">Ceramics &amp; textiles</span><span class="highlight-tag">Curated gifts</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('info','Visit us','Ebony / Curated')">Visit us</button><button class="btn-secondary" onclick="openSub('info','About','Ebony / Curated')">Learn more</button></div><div class="venue-website"><a href="https://ebonycurated.co.za" target="_blank">&#127760; ebonycurated.co.za</a></div></div><div style="height:24px;"></div></div></div>
+
+<div class="venue-panel" id="panel-outdoor"><div class="panel-nav" onclick="closePanel('outdoor')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Outdoor &amp; Adventure</div><div class="panel-heading">Into the mountains</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127956;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div><div class="venue-info"><div class="venue-name">The Sustainable Hike</div><div class="venue-tagline">La Motte Estate</div><div class="venue-desc">Guided through fynbos, vineyards and riparian corridors with an expert naturalist. Ends with a tasting. Numbers strictly limited.</div><div class="venue-highlights"><span class="highlight-tag">Expert naturalist guide</span><span class="highlight-tag">Fynbos &amp; vineyards</span><span class="highlight-tag">Conservation focus</span><span class="highlight-tag">Ends with tasting</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book the hike','La Motte Sustainable Hike')">Book the hike</button><button class="btn-secondary" onclick="openSub('info','About','La Motte Estate')">Learn more</button></div><div class="venue-website"><a href="https://la-motte.com" target="_blank">&#127760; la-motte.com</a></div></div><div style="height:24px;"></div></div></div>
+
+<div class="venue-panel" id="panel-spa"><div class="panel-nav" onclick="closePanel('spa')">&#8592; Home</div><div class="panel-scroll"><div class="panel-header"><div class="panel-cat-label">Spa &amp; Wellness</div><div class="panel-heading">Restore and unwind</div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#127807;</div><div class="gallery-img g2">&#128133;</div><div class="gallery-img g3">&#127968;</div></div><div class="venue-info"><div class="venue-name">Babylonstoren Spa</div><div class="venue-tagline">Babylonstoren Farm, Simondium</div><div class="venue-desc">Botanical treatments inspired by the famous garden — indigenous plant extracts, farm pool and bathhouse.</div><div class="venue-highlights"><span class="highlight-tag">Botanical treatments</span><span class="highlight-tag">Farm estate setting</span><span class="highlight-tag">Farm pool access</span><span class="highlight-tag">Full day available</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a treatment','Babylonstoren Spa')">Book treatment</button><button class="btn-secondary" onclick="openSub('menu','Spa menu','Babylonstoren Spa')">Spa menu</button></div><div class="venue-website"><a href="https://babylonstoren.com" target="_blank">&#127760; babylonstoren.com</a></div></div><div class="venue-card"><div class="venue-gallery"><div class="gallery-img">&#128133;</div><div class="gallery-img g2">&#127807;</div><div class="gallery-img g3">&#127968;</div></div><div class="venue-info"><div class="venue-name">Leeu Spa</div><div class="venue-tagline">Leeu Estates, Franschhoek</div><div class="venue-desc">Serene five-star retreat — body and facial treatments, hydrotherapy and a heated pool among ancient oaks.</div><div class="venue-highlights"><span class="highlight-tag">Five-star estate</span><span class="highlight-tag">Hydrotherapy</span><span class="highlight-tag">Heated pool</span><span class="highlight-tag">Full treatment menu</span></div></div><div class="venue-actions"><button class="btn-primary" onclick="openSub('book','Book a treatment','Leeu Spa')">Book treatment</button><button class="btn-secondary" onclick="openSub('menu','Spa menu','Leeu Spa')">Spa menu</button></div><div class="venue-website"><a href="https://leeucollection.com" target="_blank">&#127760; leeucollection.com</a></div></div><div style="height:24px;"></div></div></div>
+
 <div class="sub-panel" id="subPanel">
   <div class="sub-panel-nav" id="subPanelBack">&#8592; Back</div>
   <div class="sub-panel-scroll" id="subPanelContent"></div>
 </div>
 
 <script>
-function openPanel(id){
-  var p=document.getElementById('panel-'+id);
-  if(p){p.classList.add('active');var s=p.querySelector('.panel-scroll');if(s)s.scrollTop=0;}
-}
-function closePanel(id){
-  var p=document.getElementById('panel-'+id);
-  if(p)p.classList.remove('active');
-}
+window.addEventListener('scroll',function(){
+  var nav=document.getElementById('mainNav');
+  if(window.scrollY>40){nav.classList.add('scrolled');}else{nav.classList.remove('scrolled');}
+});
+function openPanel(id){var p=document.getElementById('panel-'+id);if(p){p.classList.add('active');var s=p.querySelector('.panel-scroll');if(s)s.scrollTop=0;document.body.style.overflow='hidden';}}
+function closePanel(id){var p=document.getElementById('panel-'+id);if(p){p.classList.remove('active');document.body.style.overflow='';}}
 function openOffer(title,venue){openSub('offer',title,venue);}
 function openSub(type,title,venue){
-  var sp=document.getElementById('subPanel');
-  var sc=document.getElementById('subPanelContent');
-  var sb=document.getElementById('subPanelBack');
-  sb.onclick=function(){sp.classList.remove('active');};
+  var sp=document.getElementById('subPanel'),sc=document.getElementById('subPanelContent'),sb=document.getElementById('subPanelBack');
+  sb.onclick=function(){sp.classList.remove('active');document.body.style.overflow='';};
   var b='';
-  if(type==='offer'){
-    b='<div class="offer-detail-header"><div class="offer-detail-header-left"><div class="offer-detail-venue">'+venue+'</div><div class="offer-detail-title">'+title+'</div></div><button class="offer-book-now">Book now &#8599;</button></div>'+bOffer(venue);
-  } else {
-    var h='<div class="sub-panel-header"><div class="sub-panel-venue">'+venue+'</div><div class="sub-panel-title">'+title+'</div></div>';
-    if(type==='menu')b=h+bMenu(venue);
-    else if(type==='book')b=h+bBook(venue);
-    else if(type==='info')b=h+bInfo(venue);
-  }
-  sc.innerHTML=b;sc.scrollTop=0;sp.classList.add('active');
+  if(type==='offer'){b='<div class="offer-detail-header"><div class="offer-detail-header-left"><div class="offer-detail-venue">'+venue+'</div><div class="offer-detail-title">'+title+'</div></div><button class="offer-book-now">Book now &#8599;</button></div>'+bOffer();}
+  else{var h='<div class="sub-panel-header"><div class="sub-panel-venue">'+venue+'</div><div class="sub-panel-title">'+title+'</div></div>';if(type==='menu')b=h+bMenu(venue);else if(type==='book')b=h+bBook(venue);else if(type==='info')b=h+bInfo(venue);}
+  sc.innerHTML=b;sc.scrollTop=0;sp.classList.add('active');document.body.style.overflow='hidden';
 }
 function mi(n,d,p){return '<div class="menu-item"><div><div class="menu-item-name">'+n+'</div><div class="menu-item-desc">'+d+'</div></div><div class="menu-item-price">'+p+'</div></div>';}
 function note(t){return '<div class="placeholder-block" style="margin:16px 24px 0;"><div class="placeholder-label">&#9998; Webflow editor note</div><div class="placeholder-inner"><p class="placeholder-note">'+t+'</p></div></div>';}
-function bMenu(v){
-  return '<div class="menu-section-title">Starters</div>'+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    '<div class="menu-divider"></div>'+
-    '<div class="menu-section-title">Mains</div>'+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    '<div class="menu-divider"></div>'+
-    '<div class="menu-section-title">Desserts</div>'+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    mi('Placeholder dish','Seasonal, local ingredients','R 000')+
-    note('Replace with '+v+'\'s actual menu. Rich text CMS field in Webflow — also serves as the hosted mobile-first menu for the venue\'s own QR code.')+
-    '<div style="height:24px;"></div>';
-}
-function bBook(v){
-  return '<p class="booking-note">Tapping below takes you directly to '+v+'\'s own booking page. Availability and pricing are managed entirely by the venue.</p>'+
-    '<button class="ext-book-btn">Book on '+v+'\'s website &#8599;</button>'+
-    note('Replace with '+v+'\'s booking URL — a single CMS field. Update in 30 seconds if they change platforms.')+
-    '<div style="height:24px;"></div>';
-}
-function bInfo(v){
-  return '<div class="placeholder-block" style="margin:20px 24px 0;"><div class="placeholder-label">Details</div><div class="placeholder-inner"><p class="placeholder-note">Add '+v+'\'s content here — exhibition details, wine notes, opening hours, pricing. Scrolls freely, no length limit.</p></div></div>'+
-    note('Link opening hours to the venue\'s Google Business Profile rather than maintaining them manually.')+
-    '<div style="height:24px;"></div>';
-}
-function bOffer(v){
-  return '<div class="placeholder-block" style="margin:20px 24px 0;"><div class="placeholder-label">Offer details</div><div class="placeholder-inner"><p class="placeholder-note">Full description, valid dates, pricing and conditions for this offer or event.</p></div></div>'+
-    '<div class="placeholder-block" style="margin:16px 24px 0;"><div class="placeholder-label">How to redeem</div><div class="placeholder-inner"><p class="placeholder-note">Explain how the guest redeems this offer — show page on arrival, quote a code, or use the Book Now button at the top.</p></div></div>'+
-    note('Events &amp; Offers CMS fields: title, venue, booking URL (Book Now button), badge, date start, date end, gallery ×3, description, redemption note.')+
-    '<div style="height:24px;"></div>';
-}
+function bMenu(v){return '<div class="menu-section-title">Starters</div>'+mi('Placeholder dish','Seasonal, local ingredients','R 000')+mi('Placeholder dish','Seasonal, local ingredients','R 000')+mi('Placeholder dish','Seasonal, local ingredients','R 000')+'<div class="menu-divider"></div><div class="menu-section-title">Mains</div>'+mi('Placeholder dish','Seasonal, local ingredients','R 000')+mi('Placeholder dish','Seasonal, local ingredients','R 000')+mi('Placeholder dish','Seasonal, local ingredients','R 000')+'<div class="menu-divider"></div><div class="menu-section-title">Desserts</div>'+mi('Placeholder dish','Seasonal, local ingredients','R 000')+mi('Placeholder dish','Seasonal, local ingredients','R 000')+note('Replace with '+v+'\'s actual menu. Also serves as hosted mobile-first menu for the venue\'s own QR code.')+'<div style="height:24px;"></div>';}
+function bBook(v){return '<p class="booking-note">Tapping below takes you directly to '+v+'\'s own booking page.</p><button class="ext-book-btn">Book on '+v+'\'s website &#8599;</button>'+note('Replace with '+v+'\'s booking URL — a single CMS field.')+'<div style="height:24px;"></div>';}
+function bInfo(v){return '<div class="placeholder-block" style="margin:20px 24px 0;"><div class="placeholder-label">Details</div><div class="placeholder-inner"><p class="placeholder-note">Add '+v+'\'s content here.</p></div></div>'+note('Link opening hours to the venue\'s Google Business Profile.')+'<div style="height:24px;"></div>';}
+function bOffer(){return '<div class="placeholder-block" style="margin:20px 24px 0;"><div class="placeholder-label">Offer details</div><div class="placeholder-inner"><p class="placeholder-note">Full description, valid dates, pricing and conditions.</p></div></div><div class="placeholder-block" style="margin:16px 24px 0;"><div class="placeholder-label">How to redeem</div><div class="placeholder-inner"><p class="placeholder-note">Explain how the guest redeems — show page on arrival, quote a code, or use the Book Now button above.</p></div></div>'+note('CMS fields: title, venue, booking URL, badge, date start, date end, gallery ×3, description, redemption note.')+'<div style="height:24px;"></div>';}
 </script>
 </body>
 </html>
